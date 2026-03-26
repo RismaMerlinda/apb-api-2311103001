@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --secondary: #ec4899;
+      --bg-color: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: rgba(226, 232, 240, 0.8);
+      --danger: #ef4444;
+      --success: #10b981;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      --glass-blur: blur(16px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-color);
+      background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0.05) 0, transparent 40%),
+        radial-gradient(at 100% 0%, hsla(225, 39%, 30%, 0.05) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(339, 49%, 30%, 0.05) 0, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.35rem;
+      border-radius: 99px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.6rem 1.25rem;
+      border-radius: 99px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover:not(.active) {
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .nav-btn.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Container & Layout */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      animation: fadeInDown 0.6s ease-out;
+    }
+
+    .header h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.875rem;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-edit {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .btn-edit:hover {
+      background: #e0e7ff;
+    }
+
+    /* Form Container (Glassmorphism) */
+    .form-container {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 3rem;
+      display: none;
+      animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .form-title {
+      margin-top: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.875rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .recipe-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      animation: fadeIn 0.5s ease-out backwards;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .recipe-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .recipe-card:hover::before {
+      opacity: 1;
+    }
+
+    .recipe-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem 0;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(241, 245, 249, 0.8);
+      padding: 0.4rem 0.8rem;
+      border-radius: 99px;
+      width: fit-content;
+    }
+
+    .recipe-content {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #334155;
+      margin: 0 0 2rem 0;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Table */
+    .table-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.5s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(248, 250, 252, 0.8);
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: #e0e7ff;
+      color: var(--primary);
+      border-radius: 9999px;
+    }
+
+    /* Loading & Empty State */
+    .state-container {
+      text-align: center;
+      padding: 6rem 2rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(99, 102, 241, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+    }
+
+    /* Toaster */
+    #toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .toast {
+      padding: 1rem 1.5rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateX(120%);
+      animation: toastSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      font-weight: 500;
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+    }
+
+    /* Animations */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toastSlideIn {
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes toastSlideOut {
+      to {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i data-lucide="utensils" style="width: 28px; height: 28px; color: var(--primary)"></i>
+      <span>Recipe</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="loadData('posts')" id="nav-posts">
+        <i data-lucide="book-open" style="width: 18px; height: 18px;"></i> Resep
+      </button>
+      <button class="nav-btn" onclick="loadData('users')" id="nav-users">
+        <i data-lucide="users" style="width: 18px; height: 18px;"></i> Pengguna
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <div>
+        <h2 id="page-title">Memuat...</h2>
+        <p id="page-desc">Tunggu sebentar</p>
+      </div>
+      <button id="btn-show-form" class="btn btn-primary" onclick="toggleForm(true)" style="display: none;">
+        <i data-lucide="plus" style="width: 20px; height: 20px;"></i> Tambah Resep
+      </button>
+    </div>
+
+    <!-- User Form -->
+    <div id="user-form-container" class="form-container">
+      <h3 id="user-form-title" class="form-title">
+        <i data-lucide="user-plus" style="width: 24px; height: 24px;"></i> Tambah Pengguna Baru
+      </h3>
+      <form id="user-form" onsubmit="submitUser(event)">
+        <input type="hidden" id="user-id">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="user-name" class="form-control" placeholder="Contoh: Chef Juna" required>
+        </div>
+        <div class="form-group">
+          <label>Alamat Email</label>
+          <input type="email" id="user-email" class="form-control" placeholder="Contoh: juna@masterchef.id" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="save" style="width: 18px; height: 18px;"></i> Simpan Pengguna
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleUserForm(false)">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Recipe Form -->
+    <div id="form-container" class="form-container">
+      <h3 id="form-title" class="form-title">
+        <i data-lucide="edit-3" style="width: 24px; height: 24px;"></i> Buat Resep Baru
+      </h3>
+      <form id="recipe-form" onsubmit="submitRecipe(event)">
+        <input type="hidden" id="recipe-id">
+        <div class="form-group">
+          <label>Penulis Resep</label>
+          <select id="recipe-user" class="form-control" required>
+            <option value="">-- Memuat pengguna... --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Judul Resep</label>
+          <input type="text" id="recipe-title" class="form-control" placeholder="Contoh: Nasi Goreng Spesial" required>
+        </div>
+        <div class="form-group">
+          <label>Bahan dan Cara Membuat</label>
+          <textarea id="recipe-content" class="form-control" placeholder="Tulis bahan dan instruksi masakan di sini..."
+            required></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="save" style="width: 18px; height: 18px;"></i> Simpan Resep
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleForm(false)">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="content-area">
+      <div class="state-container">
+        <div class="spinner"></div>
+        <div style="font-weight: 500;">Memuat antarmuka...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    lucide.createIcons();
+    let currentView = 'posts';
+    let usersCache = [];
+    let postsCache = [];
+
+    // UI Elements
+    const contentArea = document.getElementById('content-area');
+    const pageTitle = document.getElementById('page-title');
+    const pageDesc = document.getElementById('page-desc');
+
+    const btnShowForm = document.getElementById('btn-show-form');
+    const formContainer = document.getElementById('form-container');
+    const userSelect = document.getElementById('recipe-user');
+
+    const userFormContainer = document.getElementById('user-form-container');
+
+    // Toast Notification System
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast \${type}`;
+
+      const icon = type === 'success' ? 'check-circle' : (type === 'error' ? 'alert-octagon' : 'info');
+      toast.innerHTML = `<i data-lucide="\${icon}" style="color: var(--\${type === 'error' ? 'danger' : 'success'});"></i> \${escapeHTML(message)}`;
+
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.animation = 'toastSlideOut 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => loadData('posts'));
+
+    async function fetchUsers() {
+      try {
+        const response = await fetch('/users');
+        let data = await response.json();
+        usersCache = (data.data && Array.isArray(data.data)) ? data.data : data;
+      } catch (e) {
+        console.error("Failed to load users", e);
+      }
+    }
+
+    async function loadData(type) {
+      currentView = type;
+      document.getElementById('nav-posts').classList.toggle('active', type === 'posts');
+      document.getElementById('nav-users').classList.toggle('active', type === 'users');
+
+      toggleForm(false);
+      toggleUserForm(false);
+
+      if (type === 'posts') {
+        btnShowForm.style.display = 'inline-flex';
+        btnShowForm.innerHTML = '<i data-lucide="plus" style="width: 20px; height: 20px;"></i> Tambah Resep';
+        btnShowForm.onclick = () => toggleForm(true);
+      } else {
+        btnShowForm.style.display = 'inline-flex';
+        btnShowForm.innerHTML = '<i data-lucide="user-plus" style="width: 20px; height: 20px;"></i> Tambah Pengguna';
+        btnShowForm.onclick = () => toggleUserForm(true);
+      }
+      lucide.createIcons();
+
+      contentArea.innerHTML = `
+        <div class="state-container">
+          <div class="spinner"></div>
+          <div style="font-weight: 500;">Mengambil data ${type === 'posts' ? 'resep' : 'pengguna'} terbaru...</div>
+        </div>`;
+
+      if (usersCache.length === 0) await fetchUsers();
+
+      try {
+        const response = await fetch('/' + type);
+        let data = await response.json();
+        if (data.data && Array.isArray(data.data)) data = data.data;
+
+        if (type === 'posts') {
+          pageTitle.textContent = 'Koleksi Resep';
+          pageDesc.textContent = 'Eksplorasi mahakarya kuliner dari komunitas kami.';
+          postsCache = data;
+          renderPosts(data);
+        } else {
+          pageTitle.textContent = 'Anggota Komunitas';
+          pageDesc.textContent = 'Para koki hebat yang berkontribusi dalam platform.';
+          usersCache = data;
+          renderUsers(data);
+        }
+      } catch (error) {
+        contentArea.innerHTML = `
+          <div class="state-container" style="color: var(--danger);">
+            <i data-lucide="alert-triangle" style="width: 64px; height: 64px; margin-bottom: 1rem; opacity: 0.8;"></i>
+            <h3 style="margin:0; font-size:1.5rem;">Koneksi Terputus</h3>
+            <p style="margin:0;">Gagal mengambil data dari server. Silakan coba lagi.</p>
+            <button class="btn btn-primary" onclick="loadData('${type}')" style="margin-top: 1rem;">Coba Lagi</button>
+          </div>`;
+        lucide.createIcons();
+      }
+    }
+
+    /* ---- Recipe Logic ---- */
+    function toggleForm(show, editData = null) {
+      toggleUserForm(false);
+      if (show) {
+        formContainer.style.display = 'block';
+        btnShowForm.style.display = 'none';
+
+        userSelect.innerHTML = '<option value="">-- Pilih Penulis Resep --</option>';
+        usersCache.forEach(u => {
+          userSelect.innerHTML += `<option value="${u.id}">${escapeHTML(u.name)}</option>`;
+        });
+
+        if (editData) {
+          document.getElementById('form-title').innerHTML = '<i data-lucide="edit-3" style="width: 24px; height: 24px;"></i> Edit Resep';
+          document.getElementById('recipe-id').value = editData.id;
+          document.getElementById('recipe-title').value = editData.title;
+          document.getElementById('recipe-content').value = editData.content;
+          document.getElementById('recipe-user').value = editData.user_id;
+        } else {
+          document.getElementById('form-title').innerHTML = '<i data-lucide="plus-circle" style="width: 24px; height: 24px;"></i> Buat Resep Baru';
+          document.getElementById('recipe-form').reset();
+          document.getElementById('recipe-id').value = '';
+        }
+        lucide.createIcons();
+        formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        formContainer.style.display = 'none';
+        btnShowForm.style.display = currentView === 'posts' ? 'inline-flex' : 'none';
+        document.getElementById('recipe-form').reset();
+        document.getElementById('recipe-id').value = '';
+      }
+    }
+
+    function editRecipe(id) {
+      const post = postsCache.find(p => p.id === id);
+      if (post) toggleForm(true, post);
+    }
+
+    async function submitRecipe(e) {
+      e.preventDefault();
+      const rId = document.getElementById('recipe-id').value;
+      const userId = document.getElementById('recipe-user').value;
+      const title = document.getElementById('recipe-title').value;
+      const content = document.getElementById('recipe-content').value;
+
+      const endpoint = rId ? '/posts/' + rId : '/posts';
+      const method = rId ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, content, user_id: userId })
+        });
+        const responseData = await res.json();
+
+        if (res.ok) {
+          showToast(`Resep berhasil ${rId ? 'diperbarui' : 'ditambahkan'}!`, 'success');
+          toggleForm(false);
+          loadData('posts');
+        } else {
+          showToast(`Gagal: ${responseData.error || 'Terjadi kesalahan server'}`, 'error');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan. Periksa koneksi Anda.', 'error');
+      }
+    }
+
+    async function deleteRecipe(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus resep mahakarya ini?')) return;
+      try {
+        const res = await fetch('/posts/' + id, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Resep berhasil dihapus.', 'success');
+          loadData('posts');
+        } else {
+          showToast(`Gagal: \${data.error || 'Tidak dapat menghapus resep.'}`, 'error');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'error');
+      }
+    }
+
+    /* ---- User Logic ---- */
+    function toggleUserForm(show, editData = null) {
+      if (currentView !== 'users') return;
+
+      if (show) {
+        userFormContainer.style.display = 'block';
+        btnShowForm.style.display = 'none';
+
+        if (editData) {
+          document.getElementById('user-form-title').innerHTML = '<i data-lucide="user-cog" style="width: 24px; height: 24px;"></i> Edit Pengguna';
+          document.getElementById('user-id').value = editData.id;
+          document.getElementById('user-name').value = editData.name;
+          document.getElementById('user-email').value = editData.email;
+        } else {
+          document.getElementById('user-form-title').innerHTML = '<i data-lucide="user-plus" style="width: 24px; height: 24px;"></i> Tambah Pengguna Baru';
+          document.getElementById('user-form').reset();
+          document.getElementById('user-id').value = '';
+        }
+        lucide.createIcons();
+        userFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        userFormContainer.style.display = 'none';
+        btnShowForm.style.display = currentView === 'users' ? 'inline-flex' : 'none';
+        document.getElementById('user-form').reset();
+        document.getElementById('user-id').value = '';
+      }
+    }
+
+    function editUser(id) {
+      const user = usersCache.find(u => u.id === id);
+      if (user) toggleUserForm(true, user);
+    }
+
+    async function submitUser(e) {
+      e.preventDefault();
+      const uId = document.getElementById('user-id').value;
+      const name = document.getElementById('user-name').value;
+      const email = document.getElementById('user-email').value;
+
+      const endpoint = uId ? '/users/' + uId : '/users';
+      const method = uId ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email })
+        });
+        const responseData = await res.json();
+
+        if (res.ok) {
+          showToast(`Pengguna berhasil ${uId ? 'diperbarui' : 'ditambahkan'}!`, 'success');
+          toggleUserForm(false);
+          await fetchUsers(); // Update cache
+          loadData('users');
+        } else {
+          showToast(`Gagal: ${responseData.error || 'Terjadi kesalahan server'}`, 'error');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'error');
+      }
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('Yakin ingin menghapus pengguna ini? Semua resep milik pengguna ini mungkin akan ikut bermasalah jika tidak dihapus lebih dulu.')) return;
+
+      try {
+        const res = await fetch('/users/' + id, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Pengguna berhasil dihapus dari sistem.', 'success');
+          await fetchUsers();
+          loadData('users');
+        } else {
+          // If foreign key constraint triggered, it returns 500 ER_ROW_IS_REFERENCED
+          let errorMsg = data.error;
+          if (errorMsg && errorMsg.includes('foreign key constraint fails') || errorMsg && errorMsg.includes('ER_ROW_IS_REFERENCED')) {
+            errorMsg = "Tidak dapat menghapus! Pengguna ini masih memiliki resep. Hapus atau pindahkan resepnya terlebih dahulu.";
+          }
+          showToast(`Gagal: ${errorMsg || 'Tidak dapat menghapus pengguna.'}`, 'error');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'error');
+      }
+    }
+
+    /* ---- Renderers ---- */
+    function renderPosts(posts) {
+      if (!posts || posts.length === 0) {
+        contentArea.innerHTML = `
+          <div class="state-container">
+            <i data-lucide="inbox" style="width: 72px; height: 72px; color: #cbd5e1; margin-bottom: 0.5rem; opacity: 0.6;"></i>
+            <h3 style="margin:0; font-size:1.5rem; color: #475569;">Buku Resep Kosong</h3>
+            <div>Belum ada resep yang dibagikan. Jadilah yang pertama!</div>
+            <button class="btn btn-primary" onclick="toggleForm(true)" style="margin-top: 1rem;">Mulai Tulis Resep</button>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      let html = '<div class="grid">';
+      posts.forEach((post, index) => {
+        const author = post.author_name ? post.author_name : ('Penulis ID: ' + post.user_id);
+        const delay = index * 0.1;
+        html += `
+          <div class="recipe-card" style="animation-delay: ${delay}s">
+            <h3 class="recipe-title">${escapeHTML(post.title)}</h3>
+            <div class="author-name">
+              <i data-lucide="chef-hat" style="width: 14px; height: 14px; color: var(--primary);"></i> 
+              ${escapeHTML(String(author))}
+            </div>
+            <div class="recipe-content">${escapeHTML(post.content).replace(/\n/g, '<br>')}</div>
+            <div class="card-actions">
+               <button onclick="editRecipe(${post.id})" class="btn btn-sm btn-edit">
+                 <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i> Edit
+               </button>
+               <button onclick="deleteRecipe(${post.id})" class="btn btn-sm btn-danger">
+                 <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i> Hapus
+               </button>
+            </div>
+          </div>`;
+      });
+      contentArea.innerHTML = html + '</div>';
+      lucide.createIcons();
+    }
+
+    function renderUsers(users) {
+      if (!users || users.length === 0) {
+        contentArea.innerHTML = `
+          <div class="state-container">
+            <i data-lucide="users" style="width: 72px; height: 72px; color: #cbd5e1; margin-bottom: 0.5rem; opacity: 0.6;"></i>
+            <h3 style="margin:0; font-size:1.5rem; color: #475569;">Belum Ada Pengguna</h3>
+            <div>Jadilah pengguna pertama di aplikasi ini!</div>
+            <button class="btn btn-primary" onclick="toggleUserForm(true)" style="margin-top: 1rem;">Tambah Pengguna</button>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      let html = `
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Sistem ID</th>
+                <th>Nama Koki</th>
+                <th>Kontak Email</th>
+                <th style="text-align: right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>`;
+
+      users.forEach(user => {
+        html += `
+          <tr>
+            <td><span class="badge">#${user.id}</span></td>
+            <td style="font-weight: 600; color: var(--text-main);">
+              <div style="display:flex; align-items:center; gap: 0.5rem;">
+                <div style="width:32px; height:32px; border-radius:50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display:flex; align-items:center; justify-content:center; color:white; font-size:14px; font-weight:bold;">
+                  ${user.name.charAt(0).toUpperCase()}
+                </div>
+                ${escapeHTML(user.name)}
+              </div>
+            </td>
+            <td>
+              <a href="mailto:${user.email}" style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="mail" style="width: 14px; height: 14px;"></i> ${escapeHTML(user.email)}
+              </a>
+            </td>
+            <td style="text-align: right;">
+              <div style="display: inline-flex; gap: 0.5rem;">
+                <button onclick="editUser(${user.id})" class="btn btn-sm btn-edit" title="Edit Pengguna">
+                  <i data-lucide="edit-2" style="width: 16px; height: 16px;"></i>
+                </button>
+                <button onclick="deleteUser(${user.id})" class="btn btn-sm btn-danger" title="Hapus Pengguna">
+                  <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      });
+
+      contentArea.innerHTML = html + '</tbody></table></div>';
+      lucide.createIcons();
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+    }
+  </script>
+</body>
+</html>
